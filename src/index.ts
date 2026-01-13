@@ -1,5 +1,6 @@
 import express, { type Request, type Response } from "express";
 import { randomUUID } from "node:crypto";
+import { inspect } from "node:util";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { InMemoryTaskStore } from "@modelcontextprotocol/sdk/experimental/tasks/stores/in-memory.js";
@@ -28,7 +29,7 @@ async function handleMcpRequest(req: Request, res: Response): Promise<void> {
   try {
     const sessionId = req.headers["mcp-session-id"] as string | undefined;
     if (sessionId) {
-      console.log(`Received MCP request for session: ${sessionId}`);
+      console.log(`Received MCP request for session: ${sessionId} - ${inspect(req.body)}`);
     } else {
       console.log("Request body:", req.body);
     }
